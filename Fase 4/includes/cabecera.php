@@ -16,7 +16,7 @@ if (!isset($sin_modulo)) {
 }
 $usuario = $_SESSION['usuario'];
 $rol = $usuario['rol'];
-$activo = isset($menu_activo) ? $menu_activo : (isset($modulo) ? $modulo : '');
+$menu_marcado = isset($menu_activo) ? $menu_activo : (isset($modulo) ? $modulo : '');
 
 /* El menú, agrupado igual que en la Fase 2 */
 $menu = array(
@@ -63,7 +63,7 @@ foreach ($menu as $grupo => $enlaces) {
     }
     echo '<li class="menu-grupo"><p class="menu-titulo" id="mg' . $numero . '">' . $grupo . '</p><ul aria-labelledby="mg' . $numero . '">';
     foreach ($visibles as $mod => $texto) {
-        $actual = ($mod == $activo) ? ' aria-current="page"' : '';
+        $actual = ($mod == $menu_marcado) ? ' aria-current="page"' : '';
         echo '<li><a href="' . $mod . '.php"' . $actual . '>' . $texto . '</a></li>';
     }
     echo '</ul></li>';
